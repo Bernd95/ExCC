@@ -16,7 +16,7 @@ ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Deskt
 
 ### 2.1 Speicherort und Format
 
-- Die Konfigurationsdatei heißt `config.json` und liegt immer im selben Verzeichnis wie die EXE. Der Pfad wird über `AppContext.BaseDirectory` ermittelt, nicht über `%AppData%` oder `Environment.CurrentDirectory`.
+- Die Konfigurationsdatei heißt `config.json` und liegt immer im selben Verzeichnis wie die EXE. Das EXE-Verzeichnis wird über `Environment.ProcessPath` ermittelt; `AppContext.BaseDirectory` dient als Fallback. Das ist nötig, weil WPF bei vollständiger Single-File-Self-Extraction `AppContext.BaseDirectory` auf ein temporäres Extraktionsverzeichnis setzen kann. `%AppData%` und `Environment.CurrentDirectory` werden nicht verwendet.
 - Verwendet wird `System.Text.Json` mit eingerückter Ausgabe (`WriteIndented = true`).
 - Die Konfiguration enthält eine Versionsangabe, damit spätere Versionen der Konfigurationsstruktur erkannt und behandelt werden können.
 - Wenn `config.json` nicht existiert, wird sie mit sinnvollen Standardwerten gemäß der Spezifikation unten erstellt.
@@ -31,16 +31,20 @@ ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Deskt
 
 ### 2.3 Einstellungen in der Benutzeroberfläche
 
-Die Einstellungen können auf einer Seite oder auf mehreren sinnvollen Tabs dargestellt werden.
+Die Einstellungen werden auf der Hauptseite in zwei Spalten dargestellt. Die Überschrift lautet "Jahreskalender erstellen", darunter in kleinerer Schrift "Wähle die Einstellungen für deinen Excel-Kalender".
 
 | Einstellung | Eingabe | Standardwert |
 | --- | --- | --- |
 | Kalenderjahr | Vierstellige Jahreszahl, zulässiger Bereich 1900–2100 | Aktuelles Jahr |
 | Bundesland | Dropdown-Menü mit den 16 Bundesländern | Bayern |
-| Spaltenbreite | Zahl für die Spaltenbreite in Excel | 21 |
-| Hintergrundfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Grau |
 | Textfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Schwarz |
-| Seitenränder oben, unten, links und rechts | Zahlenwerte in Zentimetern; die Einheit „cm“ ist in der GUI erkennbar | Jeweils 0,5 cm |
+| Hintergrundfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Grau |
+| Spaltenbreite | Zahl für die Spaltenbreite in Excel; das Feld trägt die Beschriftung „Spaltenbreite“ ohne den Zusatz „(Excel)“ | 21 |
+| Seitenränder oben, unten, links und rechts | Zahlenwerte in Zentimetern; die vier Felder stehen gemeinsam in einer umrahmten Gruppe mit der Überschrift „Seitenränder (cm)“ | Jeweils 0,5 cm |
+
+Die linke Spalte enthält von oben nach unten Kalenderjahr, Bundesland, Textfarbe und Hintergrundfarbe. Die rechte Spalte enthält oben die Spaltenbreite und darunter die gemeinsame Gruppe „Seitenränder (cm)“. Die vier Seitenränder sind darin in zwei Reihen angeordnet: oben Oben und Unten, darunter Links und Rechts. Die einzelnen Feldbeschriftungen enthalten keinen Zusatz „(cm)“.
+
+Die vollständige Tab-Reihenfolge lautet: Kalenderjahr, Bundesland, Textfarbe, Hintergrundfarbe, Spaltenbreite, Seitenrand Oben, Seitenrand Unten, Seitenrand Links, Seitenrand Rechts, Erstellen, Info, Beenden.
 
 Das Kalenderjahr wird bei jedem Start automatisch auf das aktuelle Jahr gesetzt.
 
@@ -102,8 +106,10 @@ Der Kalender orientiert sich an der Beispieldatei [`calendar.xlsx`](./calendar.x
 Auf der Hauptseite gibt es folgende Schaltflächen:
 
 - **Erstellen:** Erstellt den Kalender in Excel.
-- **Beenden:** Beendet ExCC.
 - **Info:** Zeigt den Programmnamen, die Lizenz und eine Support-Adresse an. Bis eine echte Support-Adresse feststeht, wird `support@example.invalid` als Platzhalter verwendet.
+- **Beenden:** Beendet ExCC.
+
+Die Schaltflächen stehen am unteren Rand in einer gemeinsamen Leiste über die gesamte verfügbare Inhaltsbreite. Ihre Reihenfolge von links nach rechts ist **Erstellen**, **Info**, **Beenden**. Alle Schaltflächen sind gleich breit und die Abstände zwischen ihnen sind gleich groß.
 
 Kann Excel nicht gestartet oder gesteuert werden oder schlägt die Kalendererstellung fehl, zeigt ExCC eine verständliche Fehlermeldung auf Deutsch. Nach Bestätigung der Meldung bleibt ExCC geöffnet.
 

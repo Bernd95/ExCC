@@ -1,0 +1,142 @@
+﻿<Window x:Class="ExCC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{DynamicResource AppTitle}"
+        Height="590"
+        Width="790"
+        MinHeight="540"
+        MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing">
+    <Grid Margin="28" KeyboardNavigation.TabNavigation="Continue">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,22">
+            <TextBlock Text="{DynamicResource WindowHeading}"
+                       FontSize="25"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="{DynamicResource WindowDescription}"
+                       Margin="0,5,0,0"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" KeyboardNavigation.TabNavigation="Continue">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0"
+                        Margin="0,0,20,0"
+                        KeyboardNavigation.TabNavigation="Continue">
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="{DynamicResource YearLabel}" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox x:Name="YearTextBox" TabIndex="0" Height="34" Padding="8,5" />
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="{DynamicResource FederalStateLabel}" Style="{StaticResource FieldLabelStyle}" />
+                    <ComboBox x:Name="FederalStateComboBox" TabIndex="1" Height="34" Padding="6,4" />
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="{DynamicResource TextColorLabel}" Style="{StaticResource FieldLabelStyle}" />
+                    <ComboBox x:Name="TextColorComboBox" TabIndex="2" Height="34" Padding="6,4" />
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource BackgroundColorLabel}" Style="{StaticResource FieldLabelStyle}" />
+                    <ComboBox x:Name="BackgroundColorComboBox" TabIndex="3" Height="34" Padding="6,4" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" KeyboardNavigation.TabNavigation="Continue">
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="{DynamicResource ColumnWidthLabel}" Style="{StaticResource FieldLabelStyle}" />
+                    <TextBox x:Name="ColumnWidthTextBox" TabIndex="4" Height="34" Padding="8,5" />
+                </StackPanel>
+
+                <GroupBox Header="{DynamicResource MarginsLabel}"
+                          Padding="12"
+                          KeyboardNavigation.TabNavigation="Continue">
+                    <Grid KeyboardNavigation.TabNavigation="Continue">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                            <TextBlock Text="{DynamicResource TopMarginLabel}" Style="{StaticResource SmallFieldLabelStyle}" />
+                            <TextBox x:Name="TopMarginTextBox" TabIndex="5" Height="32" Padding="8,4" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource BottomMarginLabel}" Style="{StaticResource SmallFieldLabelStyle}" />
+                            <TextBox x:Name="BottomMarginTextBox" TabIndex="6" Height="32" Padding="8,4" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="{DynamicResource LeftMarginLabel}" Style="{StaticResource SmallFieldLabelStyle}" />
+                            <TextBox x:Name="LeftMarginTextBox" TabIndex="7" Height="32" Padding="8,4" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1">
+                            <TextBlock Text="{DynamicResource RightMarginLabel}" Style="{StaticResource SmallFieldLabelStyle}" />
+                            <TextBox x:Name="RightMarginTextBox" TabIndex="8" Height="32" Padding="8,4" />
+                        </StackPanel>
+                    </Grid>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,14,0,14">
+            <ProgressBar x:Name="BusyProgressBar"
+                         Height="4"
+                         Margin="0,0,0,8"
+                         IsIndeterminate="True"
+                         Visibility="Collapsed" />
+            <TextBlock x:Name="StatusTextBlock"
+                       Foreground="{DynamicResource SecondaryTextBrush}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="3" KeyboardNavigation.TabNavigation="Continue">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="CreateButton"
+                    Grid.Column="0"
+                    Content="{DynamicResource CreateButton}"
+                    Click="CreateButton_Click"
+                    TabIndex="9"
+                    Height="36"
+                    Padding="14,4"
+                    IsDefault="True" />
+            <Button Grid.Column="2"
+                    Content="{DynamicResource InfoButton}"
+                    Click="InfoButton_Click"
+                    TabIndex="10"
+                    Height="36"
+                    Padding="14,4" />
+            <Button Grid.Column="4"
+                    Content="{DynamicResource ExitButton}"
+                    Click="ExitButton_Click"
+                    TabIndex="11"
+                    Height="36"
+                    Padding="14,4" />
+        </Grid>
+    </Grid>
+</Window>

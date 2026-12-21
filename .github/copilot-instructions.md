@@ -6,7 +6,7 @@
 - **Keine Zusatzinstallationen:** Auslieferung als `self-contained` Single-File-Publish (`win-x64`). Keine externen Runtimes, keine Datenbank-Server, keine Installer.
 
 ## Konfiguration & Dateipfade (sehr wichtig)
-- Die Konfigurationsdatei heißt `config.json` und liegt **immer im selben Verzeichnis wie die EXE** (`AppContext.BaseDirectory`), nicht in `%AppData%` oder `Environment.CurrentDirectory`.
+- Die Konfigurationsdatei heißt `config.json` und liegt **immer im selben Verzeichnis wie die EXE**. Ermittele dieses Verzeichnis über `Environment.ProcessPath`; verwende `AppContext.BaseDirectory` nur als Fallback, da die vollständige WPF-Single-File-Self-Extraction ein temporäres Extraktionsverzeichnis als Basis setzen kann. Verwende weder `%AppData%` noch `Environment.CurrentDirectory`.
 - Beim Programmstart:
   1. Prüfe, ob Schreibrechte im EXE-Verzeichnis vorhanden sind (z. B. durch Schreibversuch einer temporären Datei oder direktes Erstellen/Prüfen von `config.json`).
   2. Wenn **keine Schreibrechte** bestehen (`UnauthorizedAccessException` / `IOException`): Zeige eine klare, verständliche `MessageBox` auf Deutsch an, dass Einstellungen in diesem Verzeichnis nicht gespeichert werden können, und verhindere stumme Abstürze.
@@ -19,6 +19,9 @@
 - Fehlerbehandlung: Keine unauffälligen `catch {}`-Blöcke. Relevante Fehler für den Anwender verständlich per Dialog melden.
 - Füge keine unnötigen NuGet-Pakete hinzu, wenn .NET/WPF die Funktion bereits mitbringt.
 
-## Publish-Befehl (Referenz)
+## Portable Single-File-Version erstellen
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+.\publish.ps1
+```
+Die fertige portable EXE liegt unter `dist\win-x64\ExCC.exe`. Nicht die normale Build-Ausgabe unter `src\bin` verteilen.
+Für VS Code/C# Dev Kit die Root-Solution `ExCC.sln` laden; sie enthält nur das App- und Testprojekt, nicht die kurzlebigen WPF-Zwischenprojekte.

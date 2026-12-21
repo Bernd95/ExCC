@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#FF666666" />
+    <Style x:Key="FieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="SmallFieldLabelStyle" TargetType="{x:Type TextBlock}">
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <sys:String x:Key="AppTitle">ExCC – Excel Calendar Creator</sys:String>
+    <sys:String x:Key="WindowHeading">Jahreskalender erstellen</sys:String>
+    <sys:String x:Key="WindowDescription">Wähle die Einstellungen für deinen Excel-Kalender</sys:String>
+    <sys:String x:Key="YearLabel">Kalenderjahr (1900–2100)</sys:String>
+    <sys:String x:Key="FederalStateLabel">Bundesland</sys:String>
+    <sys:String x:Key="ColumnWidthLabel">Spaltenbreite</sys:String>
+    <sys:String x:Key="BackgroundColorLabel">Hintergrundfarbe für Wochenenden und Feiertage</sys:String>
+    <sys:String x:Key="TextColorLabel">Textfarbe für Wochenenden und Feiertage</sys:String>
+    <sys:String x:Key="MarginsLabel">Seitenränder (cm)</sys:String>
+    <sys:String x:Key="TopMarginLabel">Oben</sys:String>
+    <sys:String x:Key="BottomMarginLabel">Unten</sys:String>
+    <sys:String x:Key="LeftMarginLabel">Links</sys:String>
+    <sys:String x:Key="RightMarginLabel">Rechts</sys:String>
+    <sys:String x:Key="CalendarCreationInProgress">Excel wird gestartet und der Kalender wird erstellt …</sys:String>
+    <sys:String x:Key="CreateButton">Erstellen</sys:String>
+    <sys:String x:Key="ExitButton">Beenden</sys:String>
+    <sys:String x:Key="InfoButton">Info</sys:String>
+    <sys:String x:Key="WarningTitle">Hinweis</sys:String>
+    <sys:String x:Key="ErrorTitle">Fehler</sys:String>
+    <sys:String x:Key="InfoTitle">Info zu ExCC</sys:String>
+    <sys:String x:Key="InfoProductName">ExCC – Excel Calendar Creator</sys:String>
+    <sys:String x:Key="InfoLicense">Lizenz: MIT</sys:String>
+    <sys:String x:Key="InfoSupport">Support: support@example.invalid</sys:String>
+    <sys:String x:Key="ExcelNotInstalled">Microsoft Excel konnte nicht gefunden werden. Bitte installiere Excel und versuche es erneut.</sys:String>
+    <sys:String x:Key="ExcelCreationFailed">Der Kalender konnte in Excel nicht erstellt werden.</sys:String>
+    <sys:String x:Key="CalendarCreated">Der Kalender wurde in Excel erstellt. Speichere die Arbeitsmappe dort unter dem gewünschten Namen.</sys:String>
+    <sys:String x:Key="InvalidYear">Gib ein vierstelliges Kalenderjahr zwischen 1900 und 2100 ein.</sys:String>
+    <sys:String x:Key="InvalidColumnWidth">Gib eine Spaltenbreite größer als 0 und höchstens 255 ein.</sys:String>
+    <sys:String x:Key="InvalidMargin">Gib für jeden Seitenrand eine nichtnegative Zahl in Zentimetern ein.</sys:String>
+    <sys:String x:Key="InvalidSelection">Wähle ein gültiges Bundesland und gültige Farben aus.</sys:String>
+    <sys:String x:Key="InvalidValuesOnClose">Ein oder mehrere Eingabewerte sind ungültig. Die zuletzt gültigen Einstellungen werden gespeichert.</sys:String>
+    <sys:String x:Key="SettingsSaveFailed">Die Einstellungen konnten nicht gespeichert werden. Nach Bestätigung wird ExCC geschlossen.</sys:String>
+    <sys:String x:Key="LoggingWriteFailed">Das Protokoll kann nicht geschrieben werden. ExCC wird ohne Logging fortgesetzt.</sys:String>
+</ResourceDictionary>
