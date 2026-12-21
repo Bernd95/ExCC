@@ -1,17 +1,23 @@
 {
   "schemaVersion": 1,
-  "window": {
-    "width": 900,
-    "height": 600,
-    "startMaximized": false
+  "calendar": {
+    "year": 2026,
+    "federalState": "Bayern",
+    "columnWidth": 21,
+    "weekendHolidayBackgroundColor": "Grau",
+    "weekendHolidayTextColor": "Schwarz",
+    "marginsCm": {
+      "top": 0.5,
+      "bottom": 0.5,
+      "left": 0.5,
+      "right": 0.5
+    }
   },
   "general": {
-    "language": "de-DE",
-    "theme": "System",
-    "lastOpenedDirectory": ""
+    "language": "de-DE"
   },
   "logging": {
     "enabled": false,
-    "logFileName": "app.log"
+    "logFileName": "ExCC.log"
   }
 }

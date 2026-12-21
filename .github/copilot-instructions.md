@@ -2,7 +2,7 @@
 
 ## Zielbild & Tech-Stack
 - **Ziel:** Kleines, portables Windows-11-Desktop-Programm als **einzelne EXE-Datei**.
-- **Technologie:** C# mit **WPF** und **.NET 10 (LTS)**.
+- **Technologie:** C# mit **WPF** und **.NET 11**.
 - **Keine Zusatzinstallationen:** Auslieferung als `self-contained` Single-File-Publish (`win-x64`). Keine externen Runtimes, keine Datenbank-Server, keine Installer.
 
 ## Konfiguration & Dateipfade (sehr wichtig)

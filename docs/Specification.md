@@ -1,41 +1,113 @@
-# Allgemeine Anforderungen
-- Eine kleine, portable Windows-Anwendung
-- Läuft unter Windows 11
-- Einstellungen werden in einer Textdatei (JSON) im selben Verzeichnis gespeichert. Im JSON soll auch eine Version abgelegt sein, damit ich später damit umgehen kann, dass es unterschiedliche Versionen der Einstellungs-Datei gibt.
-- Keine zusätzliche Installation erforderlich (wie z. B. eine Python-Laufzeitumgebung)
-- Der Name der Anwendung ist ExCC, was für „Excel Calendar Creator“ steht
-- Die Anwendung lehnt sich an Ideen von Calendar2Excel.exe von Nohman Shamshad auf www.shamshed.de an
-- Die Standardsprache ist Deutsch, der Code sollte jedoch für Mehrsprachigkeit ausgelegt sein
-# Funktionsumfang
-- Die Anwendung soll Excel aufrufen, und Excel soll dann einen Kalender wie in der Beispiel-Datei calender.xlsx erstellen
-- Nach dem Öffnen der Anwendung stehen verschiedene Einstellungen zur Verfügung, wie die folgenden (die Standardwerte stehen in Klammern):
-    - Kalenderjahr als vierstellige Zahl (aktuelles Jahr)
-	- Bundesland als Dropdown-Menü mit den Werten Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein, Thüringen (Bayern)
-	- Spaltenbreite als Zahl (21)
-	- Hintergrundfarbe für Wochenenden/Feiertage mit den Werten Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß (Grau)
-	- Textfarbe für Wochenenden/Feiertage mit den Werten Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß (Schwarz)
-	- Seitenränder oben, unten, links, rechts (jeweils 0,5)
-- Die Einstellungen haben folgende Auswirkungen:
-    - Kalenderjahr -> Der Kalender wird für Januar bis Dezember des jeweiligen Jahrs erstellt
-	- Bundesland -> Es werden die Feiertage des jeweilgen Bundeslands in den Kalender eingetragen
-	- Spaltenbreite -> Die Breite der Spalten in Excel
-	- Hintergrundfarbe -> Farbe der Zellen für Wochenenden und Feiertage
-	- Textfarbe -> Textfarbe für Wochenenden und Feiertage
-	- Seitenränder -> Einstellung der Ränder in Excel
-- FÜr Werktage (also nicht Wochenenden und Feiertage) ist die Hintergrundfarbe weiß und die Textfarbe schwarz.
-- Die Einstellungen können auf einer Seite oder über mehrere sinnvolle Tabs verteilt sein.
-- Beim Beenden der Applikation werden die aktuellen Einstellungen in einer Textdatei (JSON?) im Verzeichnis der Application gespeichert.
-- Wenn im aktuellen Verzeichnis nicht gespeichert werden kann, soll eine Fehlermeldung angezeigt werden, die darauf hinweist, dass die Einstellungen nicht gespeichert werden können. Bei Bestätigung der Fehlermeldung wird das Programm trotzdem geschlossen.
-- Auf der Hauptseite gibt es folgende Knöpfe:
-    - OK -> Excel wird angesteuert und ein Kalender mit den aktuellen Einstellungen erzeugt; das Programm wird beendet
-	- Beenden -> Das Programm wird beendet
-	- Info -> Es wird der Name des Programms, die Lizenz und die Support-Adresse angezeigt. Als Support-Adresse wird zunächst ein Platzhalter für eine Email-Adresse verwendet.
-# Ergebnis in Excel
-- Siehe das Beispiel in calender.xlsx
-- KOpf und Fußzeilen sollen leer sein
-- Schriftart und Ausprägung werden wir im Beispiel verwendet
-- Maße und Farben richten sich nach den Einstellungen aus dem Programm
-- Die Kalenderwochen nach deutscher Zählweise werden in eckigen Klammern angezeigt
+# Spezifikation: ExCC
 
-# Lizenz
-- Das Programm soll unter einer Open Source Lizenz stehen, die es jedem erlaubt, den Code für eigene Zwecke zu verwenden.
+## 1. Ziel und Rahmen
+
+ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Desktop-Anwendung für Windows 11. Die Anwendung erstellt mithilfe von Microsoft Excel einen Jahreskalender.
+
+- **Technologie:** C# mit WPF und .NET 11.
+- **Bereitstellung:** Self-contained Single-File-Publish für `win-x64`; es sollen keine zusätzlichen Runtimes, Installer, Datenbankserver oder sonstigen Installationen erforderlich sein.
+- **Excel-Anbindung:** ExCC steuert Microsoft Excel per COM. Microsoft Excel muss daher auf dem Rechner installiert sein.
+- **Sprache:** Die Benutzeroberfläche ist standardmäßig Deutsch. Die Anwendung soll grundsätzlich für weitere Sprachen ausgelegt sein.
+- **Code-Stil:** Bezeichner im Code sind Englisch; Texte für Anwender sind Deutsch.
+- XAML-Oberfläche und Logik sind sauber getrennt, beispielsweise durch leichtgewichtiges MVVM oder geeignete Service-Klassen.
+- Fehler werden verständlich gemeldet; Fehler dürfen nicht stillschweigend verschluckt werden.
+
+## 2. Einstellungen und Konfiguration
+
+### 2.1 Speicherort und Format
+
+- Die Konfigurationsdatei heißt `config.json` und liegt immer im selben Verzeichnis wie die EXE. Der Pfad wird über `AppContext.BaseDirectory` ermittelt, nicht über `%AppData%` oder `Environment.CurrentDirectory`.
+- Verwendet wird `System.Text.Json` mit eingerückter Ausgabe (`WriteIndented = true`).
+- Die Konfiguration enthält eine Versionsangabe, damit spätere Versionen der Konfigurationsstruktur erkannt und behandelt werden können.
+- Wenn `config.json` nicht existiert, wird sie mit sinnvollen Standardwerten gemäß der Spezifikation unten erstellt.
+- Die Einstellungen werden beim Beenden der Anwendung gespeichert.
+
+### 2.2 Schreibrechte und ungültige Konfiguration
+
+- Beim Programmstart wird geprüft, ob im EXE-Verzeichnis geschrieben werden kann.
+- Ist das nicht möglich, wird eine verständliche deutsche Meldung angezeigt. Fehler beim Erstellen oder Speichern der Konfiguration dürfen nicht zu einem stummen Absturz führen.
+- Kann die Konfiguration beim Beenden nicht gespeichert werden, wird eine verständliche Fehlermeldung angezeigt. Nach Bestätigung wird die Anwendung trotzdem geschlossen.
+- Ist die Konfigurationsdatei ungültig oder ihre Version nicht unterstützt, wird eine verständliche Fehlermeldung angezeigt. Anschließend verwendet ExCC Standardwerte und bleibt geöffnet, damit die Einstellungen angepasst werden können.
+
+### 2.3 Einstellungen in der Benutzeroberfläche
+
+Die Einstellungen können auf einer Seite oder auf mehreren sinnvollen Tabs dargestellt werden.
+
+| Einstellung | Eingabe | Standardwert |
+| --- | --- | --- |
+| Kalenderjahr | Vierstellige Jahreszahl, zulässiger Bereich 1900–2100 | Aktuelles Jahr |
+| Bundesland | Dropdown-Menü mit den 16 Bundesländern | Bayern |
+| Spaltenbreite | Zahl für die Spaltenbreite in Excel | 21 |
+| Hintergrundfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Grau |
+| Textfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Schwarz |
+| Seitenränder oben, unten, links und rechts | Zahlenwerte in Zentimetern; die Einheit „cm“ ist in der GUI erkennbar | Jeweils 0,5 cm |
+
+Das Kalenderjahr wird bei jedem Start automatisch auf das aktuelle Jahr gesetzt.
+
+Die Dropdown-Auswahl für das Bundesland enthält:
+Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein und Thüringen.
+
+Die Farbnamen verwenden die entsprechenden Farben der Excel-Standardpalette; es werden keine benutzerdefinierten Farbtöne vorausgesetzt.
+
+### 2.4 Sprache und Protokollierung
+
+- Die Spracheinstellung steht in `general.language`; der Standardwert ist `de-DE`.
+- Logging wird über `logging.enabled` in `config.json` gesteuert und ist standardmäßig deaktiviert. Es gibt keinen Logging-Schalter in der Benutzeroberfläche.
+- Bei deaktiviertem Logging wird keine Logdatei angelegt.
+- Bei aktiviertem Logging schreibt ExCC Start und Ende, wichtige Aktionen sowie Fehler in `ExCC.log` im Verzeichnis der EXE. Kalenderinhalte werden nicht protokolliert.
+- Die Logdatei wird bei 1 MB rotiert; es werden bis zu drei Sicherungsdateien aufbewahrt.
+
+## 3. Verhalten der Einstellungen im Kalender
+
+- Der Kalender umfasst Januar bis Dezember des ausgewählten Jahres.
+- Die Feiertage richten sich nach dem ausgewählten Bundesland.
+- Es werden gesetzliche Feiertage berücksichtigt, die zumindest in einem Teil des ausgewählten Bundeslands gelten. Eine zusätzliche Gemeinde- oder Ortsauswahl gibt es nicht.
+- Es gelten die heutigen Feiertagsregeln auch für Kalenderjahre, die vor oder nach der heutigen Rechtslage liegen.
+- Regionale Feiertage werden mit ihrem Namen in Klammern dargestellt, zum Beispiel `(Mariä Himmelfahrt)`.
+- Regionale Feiertage erhalten an Werktagen keine besondere Feiertags-Hintergrund- oder Textfarbe; sie werden wie normale Werktage dargestellt. Fällt ein regionaler Feiertag auf ein Wochenende, wird die Wochenendformatierung angewendet.
+- Für sonstige Wochenenden und Feiertage werden die in der GUI ausgewählten Hintergrund- und Textfarben verwendet.
+- Werktage, die keine Feiertage sind, haben einen weißen Hintergrund und schwarzen Text.
+- Kalenderwochen werden nach ISO 8601 berechnet und in eckigen Klammern angezeigt. Die KW wird am Wochenbeginn ausgewiesen; für eine erste Kalenderwoche, die vor dem 1. Januar begonnen hat, steht sie beim ersten Kalendertag des Jahres.
+
+## 4. Excel-Kalender
+
+### 4.1 Aufbau
+
+Der Kalender orientiert sich an der Beispieldatei [`calendar.xlsx`](./calendar.xlsx) und dem Screenshot [`calendar.png`](./calendar.png).
+
+- Die Arbeitsmappe enthält ein Arbeitsblatt.
+- Die zwölf Monate stehen als Spalten A bis L nebeneinander.
+- Die Monatsüberschriften stehen in Zeile 3.
+- Die Kalendertage stehen ab Zeile 4; nicht vorhandene Monatstage bleiben leer.
+- Die Jahresüberschrift „Kalender für [Jahr]“ steht wie in der Vorlage in A1 und G1.
+- Der Hinweis „Feiertage: Bundesland [Name]“ steht wie in der Vorlage in A35 und G35.
+- Datums- und Wochentagsangaben sowie Schriftart und Formatierung orientieren sich an der Beispieldatei.
+- Feiertagsnamen werden in den jeweiligen Tageszellen dargestellt.
+- Kopf- und Fußzeilen der Excel-Seite bleiben leer.
+
+### 4.2 Maße und Druckeinstellungen
+
+- Die eingestellte Spaltenbreite und die vier Seitenränder werden an Excel übertragen.
+- Die Seitenränder werden in Zentimetern angegeben.
+- ExCC nimmt keine weiteren Druckeinstellungen wie Papierformat, Ausrichtung oder Skalierung vor. Diese kann der Benutzer in Excel selbst festlegen; die Bildschirmansicht genügt.
+
+### 4.3 Erstellen und Speichern
+
+- Über die Schaltfläche **Erstellen** steuert ExCC Excel an und lässt dort den Kalender mit den aktuellen Einstellungen erstellen.
+- Excel bleibt geöffnet. Der Benutzer wählt in Excel selbst Speicherort und Dateinamen und speichert die Arbeitsmappe über die üblichen Excel-Funktionen.
+- ExCC bleibt nach erfolgreicher Erstellung ebenfalls geöffnet.
+
+## 5. Hauptseite und Schaltflächen
+
+Auf der Hauptseite gibt es folgende Schaltflächen:
+
+- **Erstellen:** Erstellt den Kalender in Excel.
+- **Beenden:** Beendet ExCC.
+- **Info:** Zeigt den Programmnamen, die Lizenz und eine Support-Adresse an. Bis eine echte Support-Adresse feststeht, wird `support@example.invalid` als Platzhalter verwendet.
+
+Kann Excel nicht gestartet oder gesteuert werden oder schlägt die Kalendererstellung fehl, zeigt ExCC eine verständliche Fehlermeldung auf Deutsch. Nach Bestätigung der Meldung bleibt ExCC geöffnet.
+
+## 6. Lizenz und Namensschutz
+
+- Der Quellcode wird unter der MIT-Lizenz veröffentlicht.
+- Für abgeleitete oder angepasste Werke soll eine Markenrichtlinie in `TRADEMARK.md` im Projektstamm festlegen, dass sie nicht unter den Namen **„ExCC“** oder **„Excel Calendar Creator“** veröffentlicht werden dürfen.
