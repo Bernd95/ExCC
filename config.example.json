@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "window": {
+    "width": 900,
+    "height": 600,
+    "startMaximized": false
+  },
+  "general": {
+    "language": "de-DE",
+    "theme": "System",
+    "lastOpenedDirectory": ""
+  },
+  "logging": {
+    "enabled": false,
+    "logFileName": "app.log"
+  }
+}

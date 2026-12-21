@@ -1,0 +1,26 @@
+# .NET / WPF Build-Ausgaben
+bin/
+obj/
+publish/
+out/
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio / VS Code lokale Dateien
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Lokale Test-Konfiguration & Logs (config.example.json bleibt erhalten!)
+config.json
+*.log
+
+# Windows-Metadaten
+Thumbs.db
+Desktop.ini
