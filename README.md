@@ -13,6 +13,6 @@ Für die Namen **„ExCC“** und **„Excel Calendar Creator“** gilt unsere [
 
 ## Portable Windows-Version erstellen
 
-Führe im Projektstamm `.\publish.ps1` aus. Die eigenständige Single-File-EXE wird unter `dist\win-x64\ExCC.exe` erstellt. Verwende diese Datei zur portablen Ausführung; `src\bin\Release\net11.0-windows\win-x64\ExCC.exe` ist nur der normale Build-Apphost und nicht die vollständige portable Anwendung.
+Führe im Projektstamm `.\publish.ps1` aus. Die eigenständige Single-File-EXE wird unter `dist\win-x64\ExCC.exe` erstellt; zusätzlich erzeugt das Skript `dist\win-x64\ExCC-win-x64.zip`, das die EXE für den Upload als GitHub-Release-Asset enthält. Verwende die EXE oder das ZIP aus `dist` zur portablen Verteilung; `src\bin\Release\net11.0-windows\win-x64\ExCC.exe` ist nur der normale Build-Apphost und nicht die vollständige portable Anwendung.
 
 Microsoft Excel muss auf dem Zielrechner installiert sein. ExCC benötigt Schreibrechte im Verzeichnis der EXE, um dort `config.json` und gegebenenfalls die Logdatei abzulegen.

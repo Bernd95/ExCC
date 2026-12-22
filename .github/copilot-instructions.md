@@ -23,5 +23,5 @@
 ```powershell
 .\publish.ps1
 ```
-Die fertige portable EXE liegt unter `dist\win-x64\ExCC.exe`. Nicht die normale Build-Ausgabe unter `src\bin` verteilen.
+Die fertige portable EXE liegt unter `dist\win-x64\ExCC.exe`; das Publish-Skript erzeugt daneben `dist\win-x64\ExCC-win-x64.zip` für GitHub-Releases. Nicht die normale Build-Ausgabe unter `src\bin` verteilen.
 Für VS Code/C# Dev Kit die Root-Solution `ExCC.sln` laden; sie enthält nur das App- und Testprojekt, nicht die kurzlebigen WPF-Zwischenprojekte.

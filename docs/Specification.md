@@ -5,7 +5,7 @@
 ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Desktop-Anwendung für Windows 11. Die Anwendung erstellt mithilfe von Microsoft Excel einen Jahreskalender.
 
 - **Technologie:** C# mit WPF und .NET 11.
-- **Bereitstellung:** Self-contained Single-File-Publish für `win-x64`; es sollen keine zusätzlichen Runtimes, Installer, Datenbankserver oder sonstigen Installationen erforderlich sein.
+- **Bereitstellung:** Self-contained Single-File-Publish für `win-x64`; es sollen keine zusätzlichen Runtimes, Installer, Datenbankserver oder sonstigen Installationen erforderlich sein. `publish.ps1` erstellt im Verzeichnis `dist\win-x64` neben der EXE ein ZIP-Archiv mit der EXE als Inhalt, das als GitHub-Release-Asset hochgeladen werden kann.
 - **Excel-Anbindung:** ExCC steuert Microsoft Excel per COM. Microsoft Excel muss daher auf dem Rechner installiert sein.
 - **Sprache:** Die Benutzeroberfläche ist standardmäßig Deutsch. Die Anwendung soll grundsätzlich für weitere Sprachen ausgelegt sein.
 - **Code-Stil:** Bezeichner im Code sind Englisch; Texte für Anwender sind Deutsch.
