@@ -115,6 +115,8 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="10" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
             <Button x:Name="CreateButton"
@@ -126,15 +128,21 @@
                     Padding="14,4"
                     IsDefault="True" />
             <Button Grid.Column="2"
-                    Content="{DynamicResource InfoButton}"
-                    Click="InfoButton_Click"
+                    Content="{DynamicResource DocumentationButton}"
+                    Click="DocumentationButton_Click"
                     TabIndex="10"
                     Height="36"
                     Padding="14,4" />
             <Button Grid.Column="4"
+                    Content="{DynamicResource InfoButton}"
+                    Click="InfoButton_Click"
+                    TabIndex="11"
+                    Height="36"
+                    Padding="14,4" />
+            <Button Grid.Column="6"
                     Content="{DynamicResource ExitButton}"
                     Click="ExitButton_Click"
-                    TabIndex="11"
+                    TabIndex="12"
                     Height="36"
                     Padding="14,4" />
         </Grid>

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.IO;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Windows;
 using ExCC.Models;
@@ -84,9 +85,41 @@ public partial class MainWindow : Window
         var infoMessage = string.Join(
             Environment.NewLine,
             UiText.Get("InfoProductName"),
+            $"{UiText.Get("InfoVersion")} {GetApplicationVersion()}",
             UiText.Get("InfoLicense"),
+            UiText.Get("InfoAuthor"),
             UiText.Get("InfoSupport"));
         ShowMessage(infoMessage, UiText.Get("InfoTitle"), MessageBoxImage.Information);
+    }
+
+    private void DocumentationButton_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            using var stream = typeof(MainWindow).Assembly.GetManifestResourceStream("ExCC.Resources.Nutzung.md")
+                ?? throw new InvalidOperationException("Die eingebettete Nutzungsdokumentation wurde nicht gefunden.");
+            using var reader = new StreamReader(stream);
+            var markdown = reader.ReadToEnd();
+            var documentationWindow = new DocumentationWindow(markdown)
+            {
+                Owner = this
+            };
+            documentationWindow.ShowDialog();
+        }
+        catch (IOException exception)
+        {
+            ShowMessage(
+                $"{UiText.Get("DocumentationLoadFailed")}{Environment.NewLine}{exception.Message}",
+                UiText.Get("ErrorTitle"),
+                MessageBoxImage.Error);
+        }
+        catch (InvalidOperationException exception)
+        {
+            ShowMessage(
+                $"{UiText.Get("DocumentationLoadFailed")}{Environment.NewLine}{exception.Message}",
+                UiText.Get("ErrorTitle"),
+                MessageBoxImage.Error);
+        }
     }
 
     private void ExitButton_Click(object sender, RoutedEventArgs e)
@@ -199,6 +232,14 @@ public partial class MainWindow : Window
     {
         return double.TryParse(value, NumberStyles.Number, CultureInfo.CurrentCulture, out result)
                && double.IsFinite(result);
+    }
+
+    private static string GetApplicationVersion()
+    {
+        return typeof(MainWindow).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion
+            ?? throw new InvalidOperationException("Die Programmversion ist nicht in der Anwendung hinterlegt.");
     }
 
     private void SetCreationInProgress(bool isInProgress)

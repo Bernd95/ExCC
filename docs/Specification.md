@@ -39,14 +39,16 @@ Die Einstellungen werden auf der Hauptseite in zwei Spalten dargestellt. Die Üb
 | Bundesland | Dropdown-Menü mit den 16 Bundesländern | Bayern |
 | Textfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Schwarz |
 | Hintergrundfarbe für Wochenenden und Feiertage | Auswahl: Grau, Rot, Blau, Grün, Gelb, Schwarz, Weiß | Grau |
-| Spaltenbreite | Zahl für die Spaltenbreite in Excel; das Feld trägt die Beschriftung „Spaltenbreite“ ohne den Zusatz „(Excel)“ | 21 |
+| Spaltenbreite | Zahl für die Spaltenbreite in Excel; das Feld trägt die Beschriftung „Spaltenbreite“ ohne den Zusatz „(Excel)“ | 23 |
 | Seitenränder oben, unten, links und rechts | Zahlenwerte in Zentimetern; die vier Felder stehen gemeinsam in einer umrahmten Gruppe mit der Überschrift „Seitenränder (cm)“ | Jeweils 0,5 cm |
 
 Die linke Spalte enthält von oben nach unten Kalenderjahr, Bundesland, Textfarbe und Hintergrundfarbe. Die rechte Spalte enthält oben die Spaltenbreite und darunter die gemeinsame Gruppe „Seitenränder (cm)“. Die vier Seitenränder sind darin in zwei Reihen angeordnet: oben Oben und Unten, darunter Links und Rechts. Die einzelnen Feldbeschriftungen enthalten keinen Zusatz „(cm)“.
 
-Die vollständige Tab-Reihenfolge lautet: Kalenderjahr, Bundesland, Textfarbe, Hintergrundfarbe, Spaltenbreite, Seitenrand Oben, Seitenrand Unten, Seitenrand Links, Seitenrand Rechts, Erstellen, Info, Beenden.
+Die vollständige Tab-Reihenfolge lautet: Kalenderjahr, Bundesland, Textfarbe, Hintergrundfarbe, Spaltenbreite, Seitenrand Oben, Seitenrand Unten, Seitenrand Links, Seitenrand Rechts, Erstellen, Dokumentation, Info, Beenden.
 
 Das Kalenderjahr wird bei jedem Start automatisch auf das aktuelle Jahr gesetzt.
+
+Die Spaltenbreite 23 ist der Standardwert für neue Konfigurationen. Bereits gespeicherte Spaltenbreiten bleiben bei einem Update erhalten.
 
 Die Dropdown-Auswahl für das Bundesland enthält:
 Baden-Württemberg, Bayern, Berlin, Brandenburg, Bremen, Hamburg, Hessen, Mecklenburg-Vorpommern, Niedersachsen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland, Sachsen, Sachsen-Anhalt, Schleswig-Holstein und Thüringen.
@@ -60,6 +62,14 @@ Die Farbnamen verwenden die entsprechenden Farben der Excel-Standardpalette; es 
 - Bei deaktiviertem Logging wird keine Logdatei angelegt.
 - Bei aktiviertem Logging schreibt ExCC Start und Ende, wichtige Aktionen sowie Fehler in `ExCC.log` im Verzeichnis der EXE. Kalenderinhalte werden nicht protokolliert.
 - Die Logdatei wird bei 1 MB rotiert; es werden bis zu drei Sicherungsdateien aufbewahrt.
+
+### 2.5 Versionsnummer
+
+- Die Programmversion wird im Format `x.y.zzzzz` angezeigt. `x.y` wird manuell vorgegeben und startet mit `1.0`.
+- `zzzzz` ist ein automatisch hochgezählter Build-Zähler mit genau fünf Stellen und führenden Nullen; die erste Build-Nummer lautet `00001`.
+- Der Zähler wird bei jedem erfolgreichen Build des App-Projekts erhöht, unabhängig davon, ob Debug- oder Release-Konfiguration verwendet wird. Reine Testläufe, die das App-Projekt nicht neu bauen, erhöhen ihn nicht.
+- Der aktuelle Zählerstand wird dauerhaft in `build-number.txt` im Projektstamm gespeichert und in die jeweilige App-Build-Version übernommen.
+- Wird `x.y` manuell geändert, wird der Build-Zähler auf `00001` zurückgesetzt.
 
 ## 3. Verhalten der Einstellungen im Kalender
 
@@ -93,7 +103,10 @@ Der Kalender orientiert sich an der Beispieldatei [`calendar.xlsx`](./calendar.x
 
 - Die eingestellte Spaltenbreite und die vier Seitenränder werden an Excel übertragen.
 - Die Seitenränder werden in Zentimetern angegeben.
-- ExCC nimmt keine weiteren Druckeinstellungen wie Papierformat, Ausrichtung oder Skalierung vor. Diese kann der Benutzer in Excel selbst festlegen; die Bildschirmansicht genügt.
+- Für die Kalender-Tageszeilen 4–34 setzt ExCC keine Zeilenhöhe; Excel verwendet dafür seine Standardhöhe. Die Titelzeile 1 bleibt auf 25 und die Monatsüberschrift in Zeile 3 auf 23 gesetzt.
+- Der Kalender wird beim Drucken auf der Seite horizontal und vertikal zentriert (Excel: „Seite einrichten > Seitenränder > Auf der Seite zentrieren“).
+- ExCC setzt die Druckausrichtung des erzeugten Arbeitsblatts standardmäßig auf Querformat. Der Benutzer kann die Ausrichtung anschließend in Excel ändern.
+- Weitere Druckeinstellungen wie Papierformat oder Skalierung nimmt ExCC nicht vor. Diese kann der Benutzer in Excel selbst festlegen; die Bildschirmansicht genügt.
 
 ### 4.3 Erstellen und Speichern
 
@@ -106,10 +119,11 @@ Der Kalender orientiert sich an der Beispieldatei [`calendar.xlsx`](./calendar.x
 Auf der Hauptseite gibt es folgende Schaltflächen:
 
 - **Erstellen:** Erstellt den Kalender in Excel.
-- **Info:** Zeigt den Programmnamen, die Lizenz und eine Support-Adresse an. Bis eine echte Support-Adresse feststeht, wird `support@example.invalid` als Platzhalter verwendet.
+- **Dokumentation:** Zeigt den formatierten Inhalt von `docs/Nutzung.md` in einem scrollbaren Fenster an. Die Dokumentation wird in die Anwendung eingebettet, damit die portable EXE keine zusätzliche Dokumentationsdatei benötigt.
+- **Info:** Zeigt die folgenden Angaben jeweils in einer eigenen Zeile und in dieser Reihenfolge: Programmname, Versionsnummer, Lizenz, Autor und Support-Adresse. Die Autorenzeile lautet `Autor: Bernd Schandl (KI-unterstützt)`. Die Support-Adresse lautet bis zur Festlegung einer echten Adresse `support@example.invalid`.
 - **Beenden:** Beendet ExCC.
 
-Die Schaltflächen stehen am unteren Rand in einer gemeinsamen Leiste über die gesamte verfügbare Inhaltsbreite. Ihre Reihenfolge von links nach rechts ist **Erstellen**, **Info**, **Beenden**. Alle Schaltflächen sind gleich breit und die Abstände zwischen ihnen sind gleich groß.
+Die Schaltflächen stehen am unteren Rand in einer gemeinsamen Leiste über die gesamte verfügbare Inhaltsbreite. Ihre Reihenfolge von links nach rechts ist **Erstellen**, **Dokumentation**, **Info**, **Beenden**. Alle Schaltflächen sind gleich breit und die Abstände zwischen ihnen sind gleich groß.
 
 Kann Excel nicht gestartet oder gesteuert werden oder schlägt die Kalendererstellung fehl, zeigt ExCC eine verständliche Fehlermeldung auf Deutsch. Nach Bestätigung der Meldung bleibt ExCC geöffnet.
 
@@ -117,3 +131,9 @@ Kann Excel nicht gestartet oder gesteuert werden oder schlägt die Kalendererste
 
 - Der Quellcode wird unter der MIT-Lizenz veröffentlicht.
 - Für abgeleitete oder angepasste Werke soll eine Markenrichtlinie in `TRADEMARK.md` im Projektstamm festlegen, dass sie nicht unter den Namen **„ExCC“** oder **„Excel Calendar Creator“** veröffentlicht werden dürfen.
+
+## 7. Motivation
+
+Die `README.md` enthält einen Abschnitt „Motivation“ mit folgendem Text:
+
+> Für die Erstellung der Applikation gibt es zwei Auslöser. Zum einen benutze ich seit vielen Jahren die Applikation Calendar2Excel von Nohman Shamshad. Leider wird sie nicht mehr gepflegt und funktioniert seit einiger Zeit auf meinem beruflichen PC nicht mehr. Zum anderen brauchte ich ein kleines Projekt, um KI-unterstützte Programmierung zu erproben. Tatsächlich habe ich keine Zeile Code selbst geschrieben.

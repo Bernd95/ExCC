@@ -133,7 +133,7 @@ public sealed class CalendarSettings
 
     public int Year { get; set; } = DateTime.Now.Year;
     public string FederalState { get; set; } = "Bayern";
-    public double ColumnWidth { get; set; } = 21;
+    public double ColumnWidth { get; set; } = 23;
     public string WeekendHolidayBackgroundColor { get; set; } = "Grau";
     public string WeekendHolidayTextColor { get; set; } = "Schwarz";
     public MarginSettings MarginsCm { get; set; } = new();

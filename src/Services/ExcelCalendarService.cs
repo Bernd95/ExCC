@@ -12,6 +12,7 @@ public sealed class ExcelCalendarService
     private const int XlThin = 2;
     private const int XlLeft = -4131;
     private const int XlCenter = -4108;
+    private const int XlLandscape = 2;
 
     private static readonly IReadOnlyDictionary<string, int> ExcelColors =
         new Dictionary<string, int>(StringComparer.Ordinal)
@@ -199,16 +200,6 @@ public sealed class ExcelCalendarService
             finally
             {
                 ReleaseComObject(headerRowObject);
-            }
-
-            var dayRowsObject = worksheet.Rows["4:34"];
-            try
-            {
-                ((dynamic)dayRowsObject).RowHeight = 20;
-            }
-            finally
-            {
-                ReleaseComObject(dayRowsObject);
             }
 
             FormatSpecialDays(worksheet, holidays, settings);
@@ -440,6 +431,9 @@ public sealed class ExcelCalendarService
             pageSetup.BottomMargin = application.CentimetersToPoints(settings.Calendar.MarginsCm.Bottom);
             pageSetup.LeftMargin = application.CentimetersToPoints(settings.Calendar.MarginsCm.Left);
             pageSetup.RightMargin = application.CentimetersToPoints(settings.Calendar.MarginsCm.Right);
+            pageSetup.CenterHorizontally = true;
+            pageSetup.CenterVertically = true;
+            pageSetup.Orientation = XlLandscape;
         }
         finally
         {

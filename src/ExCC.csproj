@@ -8,6 +8,49 @@
     <UseWPF>true</UseWPF>
     <!-- Required for WPF to load DirectWriteForwarder.dll from a single-file bundle. -->
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <VersionPrefix>1.0</VersionPrefix>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\docs\Nutzung.md"
+                      LogicalName="ExCC.Resources.Nutzung.md" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <ExCCBuildCounterFile>$(MSBuildProjectDirectory)\..\build-number.txt</ExCCBuildCounterFile>
+    <ExCCBuildPrefixFile>$(MSBuildProjectDirectory)\..\build-version-prefix.txt</ExCCBuildPrefixFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(MSBuildProjectFullPath)' == '$(MSBuildProjectDirectory)\ExCC.csproj'">
+    <_ExCCStoredBuildNumber Condition="Exists('$(ExCCBuildCounterFile)')">$([System.IO.File]::ReadAllText('$(ExCCBuildCounterFile)').Trim())</_ExCCStoredBuildNumber>
+    <_ExCCStoredVersionPrefix Condition="Exists('$(ExCCBuildPrefixFile)')">$([System.IO.File]::ReadAllText('$(ExCCBuildPrefixFile)').Trim())</_ExCCStoredVersionPrefix>
+    <_ExCCCurrentBuildNumber Condition="'$(_ExCCStoredVersionPrefix)' == '$(VersionPrefix)'">$(_ExCCStoredBuildNumber)</_ExCCCurrentBuildNumber>
+    <_ExCCCurrentBuildNumber Condition="'$(_ExCCCurrentBuildNumber)' == ''">0</_ExCCCurrentBuildNumber>
+    <_ExCCNextBuildNumber>$([MSBuild]::Add($(_ExCCCurrentBuildNumber), 1))</_ExCCNextBuildNumber>
+    <_ExCCFormattedBuildNumber>$([System.Int32]::Parse('$(_ExCCNextBuildNumber)').ToString('D5'))</_ExCCFormattedBuildNumber>
+    <Version>$(VersionPrefix).$(_ExCCFormattedBuildNumber)</Version>
+    <InformationalVersion>$(Version)</InformationalVersion>
+  </PropertyGroup>
+
+  <Target Name="ValidateExCCBuildVersion"
+          BeforeTargets="GenerateAssemblyInfo"
+          Condition="'$(MSBuildProjectFullPath)' == '$(MSBuildProjectDirectory)\ExCC.csproj'">
+    <Error Condition="$(_ExCCNextBuildNumber) &gt; 99999"
+           Text="ExCC build counter exceeded 99999; update the version prefix before building." />
+  </Target>
+
+  <Target Name="PersistExCCBuildVersion"
+          AfterTargets="Build"
+          Condition="'$(MSBuildProjectFullPath)' == '$(MSBuildProjectDirectory)\ExCC.csproj'">
+    <WriteLinesToFile File="$(ExCCBuildCounterFile)"
+                      Lines="$(_ExCCFormattedBuildNumber)"
+                      Overwrite="true"
+                      Encoding="UTF-8" />
+    <WriteLinesToFile File="$(ExCCBuildPrefixFile)"
+                      Lines="$(VersionPrefix)"
+                      Overwrite="true"
+                      Encoding="UTF-8" />
+  </Target>
 
 </Project>

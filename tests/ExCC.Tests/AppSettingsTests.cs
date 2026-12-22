@@ -12,7 +12,7 @@ public sealed class AppSettingsTests
 
         Assert.Equal(2026, settings.Calendar.Year);
         Assert.Equal("Bayern", settings.Calendar.FederalState);
-        Assert.Equal(21, settings.Calendar.ColumnWidth);
+        Assert.Equal(23, settings.Calendar.ColumnWidth);
         Assert.Equal("Grau", settings.Calendar.WeekendHolidayBackgroundColor);
         Assert.Equal("Schwarz", settings.Calendar.WeekendHolidayTextColor);
         Assert.Equal(0.5, settings.Calendar.MarginsCm.Top);

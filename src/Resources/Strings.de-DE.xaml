@@ -27,8 +27,12 @@
     <sys:String x:Key="RightMarginLabel">Rechts</sys:String>
     <sys:String x:Key="CalendarCreationInProgress">Excel wird gestartet und der Kalender wird erstellt …</sys:String>
     <sys:String x:Key="CreateButton">Erstellen</sys:String>
+    <sys:String x:Key="DocumentationButton">Dokumentation</sys:String>
     <sys:String x:Key="ExitButton">Beenden</sys:String>
     <sys:String x:Key="InfoButton">Info</sys:String>
+    <sys:String x:Key="InfoVersion">Version</sys:String>
+    <sys:String x:Key="InfoAuthor">Autor: Bernd Schandl (KI-unterstützt)</sys:String>
+    <sys:String x:Key="DocumentationLoadFailed">Die Dokumentation konnte nicht geladen werden.</sys:String>
     <sys:String x:Key="WarningTitle">Hinweis</sys:String>
     <sys:String x:Key="ErrorTitle">Fehler</sys:String>
     <sys:String x:Key="InfoTitle">Info zu ExCC</sys:String>
