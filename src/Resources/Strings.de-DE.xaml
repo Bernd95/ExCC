@@ -38,7 +38,7 @@
     <sys:String x:Key="InfoTitle">Info zu ExCC</sys:String>
     <sys:String x:Key="InfoProductName">ExCC – Excel Calendar Creator</sys:String>
     <sys:String x:Key="InfoLicense">Lizenz: MIT</sys:String>
-    <sys:String x:Key="InfoSupport">Support: support@example.invalid</sys:String>
+    <sys:String x:Key="InfoSupport">Support: ExCC-app@gmx.com</sys:String>
     <sys:String x:Key="ExcelNotInstalled">Microsoft Excel konnte nicht gefunden werden. Bitte installiere Excel und versuche es erneut.</sys:String>
     <sys:String x:Key="ExcelCreationFailed">Der Kalender konnte in Excel nicht erstellt werden.</sys:String>
     <sys:String x:Key="CalendarCreated">Der Kalender wurde in Excel erstellt. Speichere die Arbeitsmappe dort unter dem gewünschten Namen.</sys:String>

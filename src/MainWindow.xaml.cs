@@ -89,7 +89,11 @@ public partial class MainWindow : Window
             UiText.Get("InfoLicense"),
             UiText.Get("InfoAuthor"),
             UiText.Get("InfoSupport"));
-        ShowMessage(infoMessage, UiText.Get("InfoTitle"), MessageBoxImage.Information);
+        var infoWindow = new InfoWindow(infoMessage)
+        {
+            Owner = this
+        };
+        infoWindow.ShowDialog();
     }
 
     private void DocumentationButton_Click(object sender, RoutedEventArgs e)

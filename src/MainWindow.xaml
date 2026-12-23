@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="{DynamicResource AppTitle}"
+        Icon="pack://application:,,,/ExCC;component/resources/excc.ico"
         Height="590"
         Width="790"
         MinHeight="540"
@@ -19,14 +20,29 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,22">
-            <TextBlock Text="{DynamicResource WindowHeading}"
-                       FontSize="25"
-                       FontWeight="SemiBold" />
-            <TextBlock Text="{DynamicResource WindowDescription}"
-                       Margin="0,5,0,0"
-                       Foreground="{DynamicResource SecondaryTextBrush}" />
-        </StackPanel>
+        <Grid Grid.Row="0" Margin="0,0,0,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="{DynamicResource WindowHeading}"
+                           FontSize="25"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="{DynamicResource WindowDescription}"
+                           Margin="0,5,0,0"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+            <Image Grid.Column="1"
+                   Source="pack://application:,,,/ExCC;component/resources/excc.png"
+                   Width="88"
+                   Height="88"
+                   Margin="16,0,0,0"
+                   VerticalAlignment="Top"
+                   SnapsToDevicePixels="True"
+                   RenderOptions.BitmapScalingMode="HighQuality"
+                   Stretch="Uniform" />
+        </Grid>
 
         <Grid Grid.Row="1" KeyboardNavigation.TabNavigation="Continue">
             <Grid.ColumnDefinitions>

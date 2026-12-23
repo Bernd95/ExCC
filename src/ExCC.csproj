@@ -8,13 +8,18 @@
     <UseWPF>true</UseWPF>
     <!-- Required for WPF to load DirectWriteForwarder.dll from a single-file bundle. -->
     <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
-    <VersionPrefix>1.0</VersionPrefix>
+    <ApplicationIcon>..\docs\ExCC.ico</ApplicationIcon>
+    <VersionPrefix>1.1</VersionPrefix>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="..\docs\Nutzung.md"
                       LogicalName="ExCC.Resources.Nutzung.md" />
+    <Resource Include="..\docs\ExCC.ico"
+              Link="Resources\ExCC.ico" />
+    <Resource Include="..\docs\ExCC.png"
+              Link="Resources\ExCC.png" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -28,7 +33,7 @@
     <_ExCCCurrentBuildNumber Condition="'$(_ExCCStoredVersionPrefix)' == '$(VersionPrefix)'">$(_ExCCStoredBuildNumber)</_ExCCCurrentBuildNumber>
     <_ExCCCurrentBuildNumber Condition="'$(_ExCCCurrentBuildNumber)' == ''">0</_ExCCCurrentBuildNumber>
     <_ExCCNextBuildNumber>$([MSBuild]::Add($(_ExCCCurrentBuildNumber), 1))</_ExCCNextBuildNumber>
-    <_ExCCFormattedBuildNumber>$([System.Int32]::Parse('$(_ExCCNextBuildNumber)').ToString('D5'))</_ExCCFormattedBuildNumber>
+    <_ExCCFormattedBuildNumber>$([System.Int32]::Parse('$(_ExCCNextBuildNumber)').ToString('D2'))</_ExCCFormattedBuildNumber>
     <Version>$(VersionPrefix).$(_ExCCFormattedBuildNumber)</Version>
     <InformationalVersion>$(Version)</InformationalVersion>
   </PropertyGroup>
@@ -36,8 +41,8 @@
   <Target Name="ValidateExCCBuildVersion"
           BeforeTargets="GenerateAssemblyInfo"
           Condition="'$(MSBuildProjectFullPath)' == '$(MSBuildProjectDirectory)\ExCC.csproj'">
-    <Error Condition="$(_ExCCNextBuildNumber) &gt; 99999"
-           Text="ExCC build counter exceeded 99999; update the version prefix before building." />
+    <Error Condition="$(_ExCCNextBuildNumber) &gt; 99"
+           Text="ExCC build counter exceeded 99; update the version prefix before building." />
   </Target>
 
   <Target Name="PersistExCCBuildVersion"

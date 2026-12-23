@@ -7,6 +7,7 @@ ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Deskt
 - **Technologie:** C# mit WPF und .NET 11.
 - **Bereitstellung:** Self-contained Single-File-Publish für `win-x64`; es sollen keine zusätzlichen Runtimes, Installer, Datenbankserver oder sonstigen Installationen erforderlich sein. `publish.ps1` erstellt im Verzeichnis `dist\win-x64` neben der EXE ein ZIP-Archiv mit der EXE als Inhalt, das als GitHub-Release-Asset hochgeladen werden kann.
 - **Excel-Anbindung:** ExCC steuert Microsoft Excel per COM. Microsoft Excel muss daher auf dem Rechner installiert sein.
+- **Anwendungssymbol:** `docs/ExCC.ico` wird als Symbol der Windows-EXE eingebettet und bleibt in den Titelleisten des Haupt-, Info- und Dokumentationsfensters sichtbar. Die Grafik aus `docs/ExCC.png` wird zusätzlich im Hauptfenster rechts neben der Überschrift und im Info-Fenster links neben den fünf Informationszeilen angezeigt. Im Dokumentationsfenster gibt es keine zusätzliche Grafik im Fensterinhalt.
 - **Sprache:** Die Benutzeroberfläche ist standardmäßig Deutsch. Die Anwendung soll grundsätzlich für weitere Sprachen ausgelegt sein.
 - **Code-Stil:** Bezeichner im Code sind Englisch; Texte für Anwender sind Deutsch.
 - XAML-Oberfläche und Logik sind sauber getrennt, beispielsweise durch leichtgewichtiges MVVM oder geeignete Service-Klassen.
@@ -16,10 +17,10 @@ ExCC steht für „Excel Calendar Creator“ und ist eine kleine, portable Deskt
 
 ### 2.1 Speicherort und Format
 
-- Die Konfigurationsdatei heißt `config.json` und liegt immer im selben Verzeichnis wie die EXE. Das EXE-Verzeichnis wird über `Environment.ProcessPath` ermittelt; `AppContext.BaseDirectory` dient als Fallback. Das ist nötig, weil WPF bei vollständiger Single-File-Self-Extraction `AppContext.BaseDirectory` auf ein temporäres Extraktionsverzeichnis setzen kann. `%AppData%` und `Environment.CurrentDirectory` werden nicht verwendet.
+- Die Konfigurationsdatei heißt `ExCC.cfg` und liegt immer im selben Verzeichnis wie die EXE. Ihr Inhalt bleibt JSON und wird mit `System.Text.Json` verarbeitet. Das EXE-Verzeichnis wird über `Environment.ProcessPath` ermittelt; `AppContext.BaseDirectory` dient als Fallback. Das ist nötig, weil WPF bei vollständiger Single-File-Self-Extraction `AppContext.BaseDirectory` auf ein temporäres Extraktionsverzeichnis setzen kann. `%AppData%` und `Environment.CurrentDirectory` werden nicht verwendet.
 - Verwendet wird `System.Text.Json` mit eingerückter Ausgabe (`WriteIndented = true`).
 - Die Konfiguration enthält eine Versionsangabe, damit spätere Versionen der Konfigurationsstruktur erkannt und behandelt werden können.
-- Wenn `config.json` nicht existiert, wird sie mit sinnvollen Standardwerten gemäß der Spezifikation unten erstellt.
+- Wenn `ExCC.cfg` nicht existiert, wird sie mit sinnvollen Standardwerten gemäß der Spezifikation unten erstellt.
 - Die Einstellungen werden beim Beenden der Anwendung gespeichert.
 
 ### 2.2 Schreibrechte und ungültige Konfiguration
@@ -58,18 +59,18 @@ Die Farbnamen verwenden die entsprechenden Farben der Excel-Standardpalette; es 
 ### 2.4 Sprache und Protokollierung
 
 - Die Spracheinstellung steht in `general.language`; der Standardwert ist `de-DE`.
-- Logging wird über `logging.enabled` in `config.json` gesteuert und ist standardmäßig deaktiviert. Es gibt keinen Logging-Schalter in der Benutzeroberfläche.
+- Logging wird über `logging.enabled` in `ExCC.cfg` gesteuert und ist standardmäßig deaktiviert. Es gibt keinen Logging-Schalter in der Benutzeroberfläche.
 - Bei deaktiviertem Logging wird keine Logdatei angelegt.
 - Bei aktiviertem Logging schreibt ExCC Start und Ende, wichtige Aktionen sowie Fehler in `ExCC.log` im Verzeichnis der EXE. Kalenderinhalte werden nicht protokolliert.
 - Die Logdatei wird bei 1 MB rotiert; es werden bis zu drei Sicherungsdateien aufbewahrt.
 
 ### 2.5 Versionsnummer
 
-- Die Programmversion wird im Format `x.y.zzzzz` angezeigt. `x.y` wird manuell vorgegeben und startet mit `1.0`.
-- `zzzzz` ist ein automatisch hochgezählter Build-Zähler mit genau fünf Stellen und führenden Nullen; die erste Build-Nummer lautet `00001`.
+- Die Programmversion wird im Format `x.y.zz` angezeigt. `x.y` wird manuell vorgegeben und startet mit `1.1`.
+- `zz` ist ein automatisch hochgezählter Build-Zähler mit genau zwei Stellen und bei einstelligen Werten einer führenden Null; die erste Build-Nummer lautet `01`.
 - Der Zähler wird bei jedem erfolgreichen Build des App-Projekts erhöht, unabhängig davon, ob Debug- oder Release-Konfiguration verwendet wird. Reine Testläufe, die das App-Projekt nicht neu bauen, erhöhen ihn nicht.
 - Der aktuelle Zählerstand wird dauerhaft in `build-number.txt` im Projektstamm gespeichert und in die jeweilige App-Build-Version übernommen.
-- Wird `x.y` manuell geändert, wird der Build-Zähler auf `00001` zurückgesetzt.
+- Wird `x.y` manuell geändert, wird der Build-Zähler auf `01` zurückgesetzt.
 
 ## 3. Verhalten der Einstellungen im Kalender
 
@@ -120,7 +121,7 @@ Auf der Hauptseite gibt es folgende Schaltflächen:
 
 - **Erstellen:** Erstellt den Kalender in Excel.
 - **Dokumentation:** Zeigt den formatierten Inhalt von `docs/Nutzung.md` in einem scrollbaren Fenster an. Die Dokumentation wird in die Anwendung eingebettet, damit die portable EXE keine zusätzliche Dokumentationsdatei benötigt.
-- **Info:** Zeigt die folgenden Angaben jeweils in einer eigenen Zeile und in dieser Reihenfolge: Programmname, Versionsnummer, Lizenz, Autor und Support-Adresse. Die Autorenzeile lautet `Autor: Bernd Schandl (KI-unterstützt)`. Die Support-Adresse lautet bis zur Festlegung einer echten Adresse `support@example.invalid`.
+- **Info:** Zeigt die folgenden Angaben jeweils in einer eigenen Zeile und in dieser Reihenfolge: Programmname, Versionsnummer, Lizenz, Autor und Support-Adresse. Die Autorenzeile lautet `Autor: Bernd Schandl (KI-unterstützt)`. Die Support-Adresse lautet `ExCC-app@gmx.com`.
 - **Beenden:** Beendet ExCC.
 
 Die Schaltflächen stehen am unteren Rand in einer gemeinsamen Leiste über die gesamte verfügbare Inhaltsbreite. Ihre Reihenfolge von links nach rechts ist **Erstellen**, **Dokumentation**, **Info**, **Beenden**. Alle Schaltflächen sind gleich breit und die Abstände zwischen ihnen sind gleich groß.

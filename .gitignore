@@ -18,7 +18,8 @@ dist/
 !.vscode/settings.json
 !.vscode/extensions.json
 
-# Lokale Test-Konfiguration & Logs (config.example.json bleibt erhalten!)
+# Lokale Konfiguration & Logs (config.json is an older configuration filename)
+ExCC.cfg
 config.json
 *.log
 

@@ -21,7 +21,7 @@ public sealed class SettingsService
     public SettingsService()
     {
         _directoryPath = ApplicationPaths.ExecutableDirectory;
-        _settingsPath = Path.Combine(_directoryPath, "config.json");
+        _settingsPath = Path.Combine(_directoryPath, "ExCC.cfg");
     }
 
     public SettingsLoadResult LoadOrCreate()
@@ -60,24 +60,24 @@ public sealed class SettingsService
         {
             return new SettingsLoadResult(
                 defaults,
-                $"Die Datei config.json ist ungültig. ExCC verwendet Standardwerte. Details: {exception.Message}");
+                $"Die Datei ExCC.cfg ist ungültig. ExCC verwendet Standardwerte. Details: {exception.Message}");
         }
         catch (UnauthorizedAccessException exception)
         {
             return new SettingsLoadResult(
                 defaults,
-                $"Die Datei config.json kann nicht gelesen werden. ExCC verwendet Standardwerte. Details: {exception.Message}");
+                $"Die Datei ExCC.cfg kann nicht gelesen werden. ExCC verwendet Standardwerte. Details: {exception.Message}");
         }
         catch (IOException exception)
         {
             return new SettingsLoadResult(
                 defaults,
-                $"Die Datei config.json kann nicht gelesen werden. ExCC verwendet Standardwerte. Details: {exception.Message}");
+                $"Die Datei ExCC.cfg kann nicht gelesen werden. ExCC verwendet Standardwerte. Details: {exception.Message}");
         }
 
         if (settings is null)
         {
-            return new SettingsLoadResult(defaults, "Die Datei config.json enthält keine Einstellungen. ExCC verwendet Standardwerte.");
+            return new SettingsLoadResult(defaults, "Die Datei ExCC.cfg enthält keine Einstellungen. ExCC verwendet Standardwerte.");
         }
 
         var validationError = settings.Validate();
@@ -100,7 +100,7 @@ public sealed class SettingsService
             throw new InvalidDataException($"Die Einstellungen können nicht gespeichert werden. {validationError}");
         }
 
-        var temporaryPath = Path.Combine(_directoryPath, $".config-{Guid.NewGuid():N}.tmp");
+        var temporaryPath = Path.Combine(_directoryPath, $".excc-config-{Guid.NewGuid():N}.tmp");
         var json = JsonSerializer.Serialize(settings, JsonOptions);
 
         try
